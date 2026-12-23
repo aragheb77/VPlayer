@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>Bilingual Video Player</value></data>
+  <data name="OpenVideo" xml:space="preserve"><value>Open video</value></data>
+  <data name="OpenTranscript" xml:space="preserve"><value>Open transcript</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="OtherLanguage" xml:space="preserve"><value>العربية</value></data>
+  <data name="Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="PlayPause" xml:space="preserve"><value>Play or pause</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="Size" xml:space="preserve"><value>Video size</value></data>
+  <data name="Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Mute" xml:space="preserve"><value>Mute</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>Full screen</value></data>
+  <data name="TranscriptSettings" xml:space="preserve"><value>Transcript settings</value></data>
+  <data name="ShowTranscript" xml:space="preserve"><value>Show transcript</value></data>
+  <data name="Position" xml:space="preserve"><value>Position</value></data>
+  <data name="Above" xml:space="preserve"><value>Above video</value></data>
+  <data name="Over" xml:space="preserve"><value>Over video</value></data>
+  <data name="Below" xml:space="preserve"><value>Below video</value></data>
+  <data name="ResetPosition" xml:space="preserve"><value>Reset position</value></data>
+  <data name="FontSize" xml:space="preserve"><value>Font size</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>Font</value></data>
+  <data name="BoxWidth" xml:space="preserve"><value>Box width</value></data>
+  <data name="BoxHeight" xml:space="preserve"><value>Maximum box height</value></data>
+  <data name="Opacity" xml:space="preserve"><value>Background opacity</value></data>
+  <data name="FontColor" xml:space="preserve"><value>Font colour</value></data>
+  <data name="BoxColor" xml:space="preserve"><value>Box colour</value></data>
+  <data name="AutoLoad" xml:space="preserve"><value>Load transcript automatically</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume from last position</value></data>
+  <data name="SeekStep" xml:space="preserve"><value>Seek step (seconds)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Back or forward</value></data>
+  <data name="Seek30" xml:space="preserve"><value>Back or forward 30 s</value></data>
+  <data name="PrevNext" xml:space="preserve"><value>Previous or next file</value></data>
+  <data name="Timing" xml:space="preserve"><value>Shift transcript timing</value></data>
+  <data name="Language" xml:space="preserve"><value>Switch language</value></data>
+  <data name="NotFound" xml:space="preserve"><value>The file could not be opened.</value></data>
+  <data name="CannotPlay" xml:space="preserve"><value>This file could not be played.</value></data>
+</root>

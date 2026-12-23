@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>مشغل الفيديو ثنائي اللغة</value></data>
+  <data name="OpenVideo" xml:space="preserve"><value>فتح فيديو</value></data>
+  <data name="OpenTranscript" xml:space="preserve"><value>فتح ملف النص</value></data>
+  <data name="Recent" xml:space="preserve"><value>الأخيرة</value></data>
+  <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
+  <data name="OtherLanguage" xml:space="preserve"><value>English</value></data>
+  <data name="Play" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="PlayPause" xml:space="preserve"><value>تشغيل أو إيقاف مؤقت</value></data>
+  <data name="Stop" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Speed" xml:space="preserve"><value>السرعة</value></data>
+  <data name="Size" xml:space="preserve"><value>حجم الفيديو</value></data>
+  <data name="Volume" xml:space="preserve"><value>مستوى الصوت</value></data>
+  <data name="Mute" xml:space="preserve"><value>كتم الصوت</value></data>
+  <data name="FullScreen" xml:space="preserve"><value>ملء الشاشة</value></data>
+  <data name="TranscriptSettings" xml:space="preserve"><value>إعدادات النص</value></data>
+  <data name="ShowTranscript" xml:space="preserve"><value>إظهار النص</value></data>
+  <data name="Position" xml:space="preserve"><value>الموضع</value></data>
+  <data name="Above" xml:space="preserve"><value>أعلى الفيديو</value></data>
+  <data name="Over" xml:space="preserve"><value>فوق الفيديو</value></data>
+  <data name="Below" xml:space="preserve"><value>أسفل الفيديو</value></data>
+  <data name="ResetPosition" xml:space="preserve"><value>إعادة ضبط الموضع</value></data>
+  <data name="FontSize" xml:space="preserve"><value>حجم الخط</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>نوع الخط</value></data>
+  <data name="BoxWidth" xml:space="preserve"><value>عرض المربع</value></data>
+  <data name="BoxHeight" xml:space="preserve"><value>أقصى ارتفاع للمربع</value></data>
+  <data name="Opacity" xml:space="preserve"><value>شفافية الخلفية</value></data>
+  <data name="FontColor" xml:space="preserve"><value>لون الخط</value></data>
+  <data name="BoxColor" xml:space="preserve"><value>لون المربع</value></data>
+  <data name="AutoLoad" xml:space="preserve"><value>تحميل النص تلقائيًا</value></data>
+  <data name="Resume" xml:space="preserve"><value>المتابعة من آخر موضع</value></data>
+  <data name="SeekStep" xml:space="preserve"><value>خطوة التقديم (بالثواني)</value></data>
+  <data name="Seek" xml:space="preserve"><value>رجوع أو تقديم</value></data>
+  <data name="Seek30" xml:space="preserve"><value>رجوع أو تقديم 30 ثانية</value></data>
+  <data name="PrevNext" xml:space="preserve"><value>الملف السابق أو التالي</value></data>
+  <data name="Timing" xml:space="preserve"><value>ضبط توقيت النص</value></data>
+  <data name="Language" xml:space="preserve"><value>تبديل اللغة</value></data>
+  <data name="NotFound" xml:space="preserve"><value>تعذر فتح الملف.</value></data>
+  <data name="CannotPlay" xml:space="preserve"><value>تعذر تشغيل هذا الملف.</value></data>
+</root>

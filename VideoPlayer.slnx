@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/VideoPlayer.Core/VideoPlayer.Core.csproj" />
+  <Project Path="src/VideoPlayer.App/VideoPlayer.App.csproj" />
+  <Project Path="tests/VideoPlayer.Tests/VideoPlayer.Tests.csproj" />
+</Solution>
