@@ -5,11 +5,17 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="AppName" xml:space="preserve"><value>Bilingual Video Player</value></data>
-  <data name="OpenVideo" xml:space="preserve"><value>Open video</value></data>
-  <data name="OpenTranscript" xml:space="preserve"><value>Open transcript</value></data>
-  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>File</value></data>
+  <data name="ViewMenu" xml:space="preserve"><value>View</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>Help</value></data>
+  <data name="GeneralSettings" xml:space="preserve"><value>General settings</value></data>
+  <data name="SwitchLanguage" xml:space="preserve"><value>Switch language</value></data>
+  <data name="Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="OpenVideo" xml:space="preserve"><value>Open video…</value></data>
+  <data name="OpenTranscript" xml:space="preserve"><value>Open transcript…</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent files</value></data>
   <data name="Settings" xml:space="preserve"><value>Settings</value></data>
-  <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
   <data name="OtherLanguage" xml:space="preserve"><value>العربية</value></data>
   <data name="Play" xml:space="preserve"><value>Play</value></data>
   <data name="Pause" xml:space="preserve"><value>Pause</value></data>
@@ -22,6 +28,7 @@
   <data name="FullScreen" xml:space="preserve"><value>Full screen</value></data>
   <data name="TranscriptSettings" xml:space="preserve"><value>Transcript settings</value></data>
   <data name="ShowTranscript" xml:space="preserve"><value>Show transcript</value></data>
+  <data name="EnableTranscript" xml:space="preserve"><value>Enable transcript display</value></data>
   <data name="Position" xml:space="preserve"><value>Position</value></data>
   <data name="Above" xml:space="preserve"><value>Above video</value></data>
   <data name="Over" xml:space="preserve"><value>Over video</value></data>
@@ -30,7 +37,7 @@
   <data name="FontSize" xml:space="preserve"><value>Font size</value></data>
   <data name="FontFamily" xml:space="preserve"><value>Font</value></data>
   <data name="BoxWidth" xml:space="preserve"><value>Box width</value></data>
-  <data name="BoxHeight" xml:space="preserve"><value>Maximum box height</value></data>
+  <data name="BoxHeight" xml:space="preserve"><value>Box height</value></data>
   <data name="Opacity" xml:space="preserve"><value>Background opacity</value></data>
   <data name="FontColor" xml:space="preserve"><value>Font colour</value></data>
   <data name="BoxColor" xml:space="preserve"><value>Box colour</value></data>

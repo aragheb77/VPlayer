@@ -11,6 +11,7 @@ DefaultGroupName=Bilingual Video Player
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequiredOverridesAllowed=dialog
+SetupIconFile=..\src\VideoPlayer.App\Resources\VPlayer.ico
 OutputDir=..\dist
 OutputBaseFilename=BilingualPlayer-Setup-{#AppVersion}
 Compression=lzma2
