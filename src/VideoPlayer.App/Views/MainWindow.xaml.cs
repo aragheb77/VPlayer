@@ -21,7 +21,7 @@ public partial class MainWindow : Window
     private readonly PlayerViewModel _vm;
     private readonly DispatcherTimer _hide = new() { Interval = TimeSpan.FromSeconds(3) };
     private Point? _grab;
-    private bool _fullScreen, _ready, _overlayHooked;
+    private bool _fullScreen, _ready, _overlayHooked, _sidePanelWasVisible;
     private WindowState _previousState;
     private string? _pending;
 
@@ -165,10 +165,11 @@ public partial class MainWindow : Window
     private void ToggleFullScreen()
     {
         _fullScreen = !_fullScreen;
-        var visibility = _fullScreen ? Visibility.Collapsed : Visibility.Visible;
-        TopBar.Visibility = SidePanel.Visibility = Controls.Visibility = visibility;
         if (_fullScreen)
         {
+            _sidePanelWasVisible = SidePanel.Visibility == Visibility.Visible;
+            TopBar.Visibility = Controls.Visibility = Visibility.Collapsed;
+            SidePanel.Visibility = Visibility.Collapsed;
             _previousState = WindowState;
             WindowStyle = WindowStyle.None;
             WindowState = WindowState.Normal;
@@ -176,6 +177,8 @@ public partial class MainWindow : Window
         }
         else
         {
+            TopBar.Visibility = Controls.Visibility = Visibility.Visible;
+            SidePanel.Visibility = _sidePanelWasVisible ? Visibility.Visible : Visibility.Collapsed;
             WindowStyle = WindowStyle.SingleBorderWindow;
             WindowState = _previousState;
             _hide.Stop();
