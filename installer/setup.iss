@@ -24,7 +24,7 @@ Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
 #endif
 
 [Tasks]
-Name: desktopicon; Description: "{cm:CreateDesktopIcon}"
+Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: checkedonce
 
 [Files]
 Source: "..\publish\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
