@@ -27,6 +27,7 @@ public partial class TranscriptViewModel : ObservableObject
             return new SolidColorBrush(color);
         }
     }
+
     public Brush FontBrush => new SolidColorBrush(Parse(Settings.FontColor));
     public FlowDirection TextDirection =>
         Text.Any(c => c is >= '\u0590' and <= '\u08FF') ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -75,12 +76,11 @@ public partial class TranscriptViewModel : ObservableObject
     partial void OnTextChanged(string value)
     {
         OnPropertyChanged(nameof(TextDirection));
-        OnPropertyChanged(nameof(IsAbove));
-        OnPropertyChanged(nameof(IsOver));
-        OnPropertyChanged(nameof(IsBelow));
     }
 
-    private bool IsShownAt(TranscriptPosition p) => Settings.ShowTranscript && Settings.Position == p && Text.Length > 0;
+    // Keep the selected transcript region visible even when no cue is active or no file is loaded.
+    // Settings.ShowTranscript is the independent master on/off switch for transcript display.
+    private bool IsShownAt(TranscriptPosition p) => Settings.ShowTranscript && Settings.Position == p;
 
     private static Color Parse(string value)
     {

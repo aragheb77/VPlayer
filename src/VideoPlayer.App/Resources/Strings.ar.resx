@@ -5,9 +5,15 @@
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="AppName" xml:space="preserve"><value>مشغل الفيديو ثنائي اللغة</value></data>
-  <data name="OpenVideo" xml:space="preserve"><value>فتح فيديو</value></data>
-  <data name="OpenTranscript" xml:space="preserve"><value>فتح ملف النص</value></data>
-  <data name="Recent" xml:space="preserve"><value>الأخيرة</value></data>
+  <data name="FileMenu" xml:space="preserve"><value>ملف</value></data>
+  <data name="ViewMenu" xml:space="preserve"><value>عرض</value></data>
+  <data name="HelpMenu" xml:space="preserve"><value>مساعدة</value></data>
+  <data name="GeneralSettings" xml:space="preserve"><value>الإعدادات العامة</value></data>
+  <data name="SwitchLanguage" xml:space="preserve"><value>تغيير اللغة</value></data>
+  <data name="Exit" xml:space="preserve"><value>خروج</value></data>
+  <data name="OpenVideo" xml:space="preserve"><value>فتح فيديو…</value></data>
+  <data name="OpenTranscript" xml:space="preserve"><value>فتح ملف النص…</value></data>
+  <data name="Recent" xml:space="preserve"><value>الملفات الأخيرة</value></data>
   <data name="Settings" xml:space="preserve"><value>الإعدادات</value></data>
   <data name="Shortcuts" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
   <data name="OtherLanguage" xml:space="preserve"><value>English</value></data>
@@ -22,6 +28,7 @@
   <data name="FullScreen" xml:space="preserve"><value>ملء الشاشة</value></data>
   <data name="TranscriptSettings" xml:space="preserve"><value>إعدادات النص</value></data>
   <data name="ShowTranscript" xml:space="preserve"><value>إظهار النص</value></data>
+  <data name="EnableTranscript" xml:space="preserve"><value>تفعيل عرض النص</value></data>
   <data name="Position" xml:space="preserve"><value>الموضع</value></data>
   <data name="Above" xml:space="preserve"><value>أعلى الفيديو</value></data>
   <data name="Over" xml:space="preserve"><value>فوق الفيديو</value></data>
@@ -30,7 +37,7 @@
   <data name="FontSize" xml:space="preserve"><value>حجم الخط</value></data>
   <data name="FontFamily" xml:space="preserve"><value>نوع الخط</value></data>
   <data name="BoxWidth" xml:space="preserve"><value>عرض المربع</value></data>
-  <data name="BoxHeight" xml:space="preserve"><value>أقصى ارتفاع للمربع</value></data>
+  <data name="BoxHeight" xml:space="preserve"><value>ارتفاع المربع</value></data>
   <data name="Opacity" xml:space="preserve"><value>شفافية الخلفية</value></data>
   <data name="FontColor" xml:space="preserve"><value>لون الخط</value></data>
   <data name="BoxColor" xml:space="preserve"><value>لون المربع</value></data>

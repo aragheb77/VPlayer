@@ -21,7 +21,7 @@ public partial class MainWindow : Window
     private readonly PlayerViewModel _vm;
     private readonly DispatcherTimer _hide = new() { Interval = TimeSpan.FromSeconds(3) };
     private Point? _grab;
-    private bool _fullScreen, _ready, _overlayHooked;
+    private bool _fullScreen, _ready, _overlayHooked, _sidePanelWasVisible;
     private WindowState _previousState;
     private string? _pending;
 
@@ -29,7 +29,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = _vm = vm;
-        Overlay.DataContext = vm; // the overlay lives in its own window
+        Overlay.DataContext = vm;
 
         Loaded += (_, _) =>
         {
@@ -70,7 +70,6 @@ public partial class MainWindow : Window
     private void OnDrop(object sender, DragEventArgs e)
     {
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) return;
-        // Videos first, so auto-load does not replace a dropped transcript.
         foreach (var file in files.OrderBy(f => Path.GetExtension(f).ToLowerInvariant() is ".srt" or ".vtt" or ".txt"))
             _vm.Open(file);
         e.Handled = true;
@@ -141,11 +140,18 @@ public partial class MainWindow : Window
     {
         double w = Overlay.ActualWidth, h = Overlay.ActualHeight;
         OverBox.Width = w * _vm.Settings.BoxWidth / 100;
+        OverBox.Height = _vm.Settings.BoxHeight;
         Canvas.SetLeft(OverBox, Math.Clamp(_vm.Settings.BoxX * w - OverBox.Width / 2, 0, Math.Max(0, w - OverBox.Width)));
         Canvas.SetTop(OverBox, Math.Clamp(_vm.Settings.BoxY * h - OverBox.ActualHeight / 2, 0, Math.Max(0, h - OverBox.ActualHeight)));
     }
 
-    private void SizeBoxes() => AboveBox.Width = BelowBox.Width = Stage.ActualWidth * _vm.Settings.BoxWidth / 100;
+    private void SizeBoxes()
+    {
+        double width = Stage.ActualWidth * _vm.Settings.BoxWidth / 100;
+        AboveBox.Width = BelowBox.Width = width;
+        AboveBox.Height = BelowBox.Height = _vm.Settings.BoxHeight;
+    }
+
     private void VideoArea_SizeChanged(object sender, SizeChangedEventArgs e) => SizeVideo();
 
     private void SizeVideo()
@@ -159,17 +165,20 @@ public partial class MainWindow : Window
     private void ToggleFullScreen()
     {
         _fullScreen = !_fullScreen;
-        var visibility = _fullScreen ? Visibility.Collapsed : Visibility.Visible;
-        TopBar.Visibility = SidePanel.Visibility = Controls.Visibility = visibility;
         if (_fullScreen)
         {
+            _sidePanelWasVisible = SidePanel.Visibility == Visibility.Visible;
+            TopBar.Visibility = Controls.Visibility = Visibility.Collapsed;
+            SidePanel.Visibility = Visibility.Collapsed;
             _previousState = WindowState;
             WindowStyle = WindowStyle.None;
-            WindowState = WindowState.Normal; // forces the taskbar to be covered
+            WindowState = WindowState.Normal;
             WindowState = WindowState.Maximized;
         }
         else
         {
+            TopBar.Visibility = Controls.Visibility = Visibility.Visible;
+            SidePanel.Visibility = _sidePanelWasVisible ? Visibility.Visible : Visibility.Collapsed;
             WindowStyle = WindowStyle.SingleBorderWindow;
             WindowState = _previousState;
             _hide.Stop();
@@ -199,13 +208,19 @@ public partial class MainWindow : Window
     private void Settings_Click(object sender, RoutedEventArgs e) => ShowSettings();
     private void Help_Click(object sender, RoutedEventArgs e) => ShowHelp();
     private void Language_Click(object sender, RoutedEventArgs e) => SwitchLanguage();
+    private void Exit_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void TranscriptSettings_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem item)
+            SidePanel.Visibility = item.IsChecked ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     private void Recent_Click(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu { PlacementTarget = (UIElement)sender };
         foreach (var path in _vm.Settings.RecentFiles.ToList())
         {
-            // A TextBlock header keeps underscores in file names.
             var item = new MenuItem { Header = new TextBlock { Text = path } };
             item.Click += (_, _) => _vm.Open(path);
             menu.Items.Add(item);

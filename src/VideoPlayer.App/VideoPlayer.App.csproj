@@ -7,11 +7,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>VideoPlayer.Ui</RootNamespace>
     <AssemblyName>VideoPlayer.App</AssemblyName>
+    <ApplicationIcon>Resources\VPlayer.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\VPlayer.ico" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LibVLCSharp.WPF" Version="3.10.2" />
     <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />

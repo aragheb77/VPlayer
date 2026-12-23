@@ -11,6 +11,7 @@ DefaultGroupName=Bilingual Video Player
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequiredOverridesAllowed=dialog
+SetupIconFile=..\src\VideoPlayer.App\Resources\VPlayer.ico
 OutputDir=..\dist
 OutputBaseFilename=BilingualPlayer-Setup-{#AppVersion}
 Compression=lzma2
@@ -23,7 +24,7 @@ Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
 #endif
 
 [Tasks]
-Name: desktopicon; Description: "{cm:CreateDesktopIcon}"
+Name: desktopicon; Description: "{cm:CreateDesktopIcon}"; Flags: checkedonce
 
 [Files]
 Source: "..\publish\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion

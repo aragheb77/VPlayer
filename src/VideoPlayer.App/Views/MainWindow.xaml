@@ -5,19 +5,40 @@
     xmlns:s="clr-namespace:VideoPlayer.Ui.Services"
     xmlns:v="clr-namespace:VideoPlayer.Ui.Views"
     Width="1280" Height="800" MinWidth="900" MinHeight="560" AllowDrop="True"
+    Icon="pack://application:,,,/Resources/VPlayer.ico"
     Title="{Binding [AppName], Source={x:Static s:Loc.Instance}}"
     FlowDirection="{Binding Direction, Source={x:Static s:Loc.Instance}}">
   <DockPanel>
-    <WrapPanel x:Name="TopBar" DockPanel.Dock="Top" Margin="8">
-      <Button Margin="4,0" Command="{Binding OpenVideoCommand}" Content="{Binding [OpenVideo], Source={x:Static s:Loc.Instance}}"/>
-      <Button Margin="4,0" Command="{Binding OpenTranscriptCommand}" Content="{Binding [OpenTranscript], Source={x:Static s:Loc.Instance}}"/>
-      <Button Margin="4,0" Click="Recent_Click" Content="{Binding [Recent], Source={x:Static s:Loc.Instance}}"/>
-      <Button Margin="4,0" Click="Settings_Click" Content="{Binding [Settings], Source={x:Static s:Loc.Instance}}"/>
-      <Button Margin="4,0" Click="Help_Click" Content="{Binding [Shortcuts], Source={x:Static s:Loc.Instance}}"/>
-      <Button Margin="4,0" Click="Language_Click" Content="{Binding [OtherLanguage], Source={x:Static s:Loc.Instance}}"/>
-      <TextBlock Margin="12,0" VerticalAlignment="Center" Text="{Binding Title}"/>
-      <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="{Binding Transcript.FileName}"/>
-    </WrapPanel>
+    <DockPanel x:Name="TopBar" DockPanel.Dock="Top" Margin="8" LastChildFill="True" FlowDirection="LeftToRight">
+      <Button DockPanel.Dock="Right" Width="38" Height="32" Margin="8,0,0,0"
+              Click="Language_Click" Content="🌐"
+              ToolTip="{Binding [SwitchLanguage], Source={x:Static s:Loc.Instance}}"/>
+      <Menu VerticalAlignment="Center">
+        <MenuItem Header="{Binding [FileMenu], Source={x:Static s:Loc.Instance}}">
+          <MenuItem Header="{Binding [OpenVideo], Source={x:Static s:Loc.Instance}}" Command="{Binding OpenVideoCommand}" InputGestureText="Ctrl+O"/>
+          <MenuItem Header="{Binding [OpenTranscript], Source={x:Static s:Loc.Instance}}" Command="{Binding OpenTranscriptCommand}" InputGestureText="Ctrl+T"/>
+          <Separator/>
+          <MenuItem Header="{Binding [Recent], Source={x:Static s:Loc.Instance}}" Click="Recent_Click"/>
+          <Separator/>
+          <MenuItem Header="{Binding [Exit], Source={x:Static s:Loc.Instance}}" Click="Exit_Click"/>
+        </MenuItem>
+        <MenuItem Header="{Binding [ViewMenu], Source={x:Static s:Loc.Instance}}">
+          <MenuItem Header="{Binding [ShowTranscript], Source={x:Static s:Loc.Instance}}"
+                    IsCheckable="True" IsChecked="{Binding Settings.ShowTranscript}"/>
+        </MenuItem>
+        <MenuItem Header="{Binding [Settings], Source={x:Static s:Loc.Instance}}">
+          <MenuItem Header="{Binding [GeneralSettings], Source={x:Static s:Loc.Instance}}" Click="Settings_Click"/>
+          <MenuItem x:Name="TranscriptSettingsMenu" Header="{Binding [TranscriptSettings], Source={x:Static s:Loc.Instance}}"
+                    IsCheckable="True" IsChecked="True" Click="TranscriptSettings_Click"/>
+        </MenuItem>
+        <MenuItem Header="{Binding [HelpMenu], Source={x:Static s:Loc.Instance}}">
+          <MenuItem Header="{Binding [Shortcuts], Source={x:Static s:Loc.Instance}}" Click="Help_Click" InputGestureText="F1"/>
+        </MenuItem>
+      </Menu>
+      <TextBlock Margin="14,0,0,0" VerticalAlignment="Center" Text="{Binding Title}" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" Opacity="0.7"
+                 Text="{Binding Transcript.FileName}" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
 
     <StackPanel x:Name="Controls" DockPanel.Dock="Bottom" Margin="12,6" FlowDirection="LeftToRight">
       <DockPanel>
@@ -46,7 +67,7 @@
     <ScrollViewer x:Name="SidePanel" DockPanel.Dock="Right" Width="290">
       <StackPanel Margin="16">
         <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding [TranscriptSettings], Source={x:Static s:Loc.Instance}}"/>
-        <CheckBox Margin="0,10" IsChecked="{Binding Settings.ShowTranscript}" Content="{Binding [ShowTranscript], Source={x:Static s:Loc.Instance}}"/>
+        <CheckBox Margin="0,10" IsChecked="{Binding Settings.ShowTranscript}" Content="{Binding [EnableTranscript], Source={x:Static s:Loc.Instance}}"/>
         <TextBlock Text="{Binding [Position], Source={x:Static s:Loc.Instance}}"/>
         <ComboBox x:Name="PositionBox" SelectedValue="{Binding Settings.Position}" SelectedValuePath="Tag">
           <ComboBoxItem Tag="{x:Static v:Positions.Above}" Content="{Binding [Above], Source={x:Static s:Loc.Instance}}"/>
