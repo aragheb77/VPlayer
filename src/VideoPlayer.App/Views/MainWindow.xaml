@@ -9,7 +9,7 @@
     Title="{Binding [AppName], Source={x:Static s:Loc.Instance}}"
     FlowDirection="{Binding Direction, Source={x:Static s:Loc.Instance}}">
   <DockPanel>
-    <DockPanel DockPanel.Dock="Top" Margin="8" LastChildFill="True" FlowDirection="LeftToRight">
+    <DockPanel x:Name="TopBar" DockPanel.Dock="Top" Margin="8" LastChildFill="True" FlowDirection="LeftToRight">
       <Button DockPanel.Dock="Right" Width="38" Height="32" Margin="8,0,0,0"
               Click="Language_Click" Content="🌐"
               ToolTip="{Binding [SwitchLanguage], Source={x:Static s:Loc.Instance}}"/>
